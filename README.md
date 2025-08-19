@@ -1,14 +1,5 @@
 
-# COMP90024_team_100 - Data Harvesting System
-
-## Team member
-|Name|Student Number|
-|--|--|
-Bojin Li|1636521|
-Saite Guo|1346671|
-Xinyu Yao|1545688|
-Shuoyu Wang|1449830|
-Yuhan Li|1403640|
+# MastoAnalyst
 
 
 ## Project Structure
@@ -37,7 +28,7 @@ Yuhan Li|1403640|
 - **Test**: Comprehensive testing suite ensuring system reliability
 
 ## Architecture Overview
-This is a simplification of our architecture, for more details, see report.
+This is a simplification of the general architecture.
 ![alt text](image.png)
 
 
@@ -107,11 +98,3 @@ To see more accessible endpoints, see [backend guide](backend/README.md).
 
 #### Test
 To run tests, see [test guide](test/README.md).
-
-
-
-
-
-
-# MastoAnalyst
-# MastoAnalyst
