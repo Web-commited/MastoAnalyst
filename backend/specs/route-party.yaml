@@ -1,0 +1,21 @@
+apiVersion: fission.io/v1
+kind: HTTPTrigger
+metadata:
+  name: party-route
+spec:
+  createingress: true
+  functionref:
+    functionweights: null
+    name: party
+    type: name
+  host: ""
+  ingressconfig:
+    annotations: null
+    host: '*'
+    path: /party
+    tls: ""
+  method: ""
+  methods:
+    - POST
+  prefix: ""
+  relativeurl: /party

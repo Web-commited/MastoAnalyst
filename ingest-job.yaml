@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mastodon-ingestion
+  namespace: redis
+spec:
+  ttlSecondsAfterFinished: 100  
+  template:
+    spec:
+      containers:
+      - name: mastodon-ingestion
+        image: sethguo/mastodon-ingest:latest
+        env:
+        - name: ROW_COUNT
+          value: "40"
+        - name: MASTODON_URL
+          value: "https://mastodon.au"
+        - name: REDIS_HOST
+          value: "redis-headless.redis.svc.cluster.local"
+        - name: REDIS_PORT
+          value: "6379"
+      restartPolicy: OnFailure

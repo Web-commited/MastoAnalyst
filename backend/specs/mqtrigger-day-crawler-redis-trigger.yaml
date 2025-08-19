@@ -1,0 +1,24 @@
+apiVersion: fission.io/v1
+kind: MessageQueueTrigger
+metadata:
+  creationTimestamp: null
+  name: day-crawler-redis-trigger
+spec:
+  contentType: application/json
+  cooldownPeriod: 120
+  errorTopic: mqtrigger_day_crawler_error
+  functionref:
+    functionweights: null
+    name: day-crawler
+    type: name
+  maxReplicaCount: 8
+  maxRetries: 3
+  messageQueueType: redis
+  metadata:
+    address: redis.redis.svc.cluster.local:6379
+    listName: pending_day_tasks_queue
+  minReplicaCount: 1
+  mqtkind: keda
+  pollingInterval: 15
+  respTopic: mqtrigger_day_crawler_response
+  topic: pending_day_tasks_queue

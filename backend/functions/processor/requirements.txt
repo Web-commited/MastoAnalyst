@@ -1,0 +1,5 @@
+elasticsearch==8.8.0
+requests==2.31.0
+redis>=4.5,<5.0  # redis-py library
+# tiktoken
+# transformers

@@ -1,0 +1,21 @@
+apiVersion: fission.io/v1
+kind: HTTPTrigger
+metadata:
+  creationTimestamp: null
+  name: trump-route
+spec:
+  createingress: true
+  functionref:
+    functionweights: null
+    name: trump
+    type: name
+  host: ""
+  ingressconfig:
+    annotations: null
+    host: '*'
+    path: /trump
+  method: ""
+  methods:
+    - POST
+  prefix: ""
+  relativeurl: /trump

@@ -1,0 +1,32 @@
+{
+    "size": 0,
+    "min_score": 1.6,
+    "query": {
+        "script_score": {
+            "query": {"match_all": {}},
+            "script": {
+                "source": "cosineSimilarity(params.query_vector, 'semantic_embedding') + 1.0",
+                "params": {"query_vector": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]} 
+            }
+        }
+    },
+    "aggs": {
+        "by_month": {
+            "date_histogram": {
+                "field": "created_at",
+                "calendar_interval": "month"
+            },
+            "aggs": {
+                "avg_sentiment": {
+                    "avg": {"field": "sentiment_score"}
+                },
+                "sentiment_counts": {
+                    "terms": {
+                        "field": "sentiment_label", 
+                        "size": 3
+                    }
+                }
+            }
+        }
+    }
+}

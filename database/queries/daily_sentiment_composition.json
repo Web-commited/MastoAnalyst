@@ -1,0 +1,26 @@
+{
+    "size": 0,
+    "aggs": {
+        "by_month": {
+            "date_histogram": {
+                "field": "created_at",
+                "calendar_interval": "month"
+            },
+            "aggs": {
+                "by_hour": {
+                    "date_histogram": {
+                        "field": "created_at",
+                        "calendar_interval": "hour"
+                    },
+                    "aggs": {
+                        "avg_sentiment": {
+                            "avg": {
+                                "field": "sentiment_score"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

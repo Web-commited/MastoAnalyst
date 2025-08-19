@@ -1,0 +1,29 @@
+include:
+- ./functions/external_dataset_processor/__init__.py
+- ./functions/external_dataset_processor/build.sh
+- ./functions/external_dataset_processor/requirements.txt
+- ./functions/external_dataset_processor/get_dataset.py
+- ./functions/external_dataset_processor/external_dataset_processor.py
+kind: ArchiveUploadSpec
+name: functions-external-dataset-processor-LPFx
+
+---
+apiVersion: fission.io/v1
+kind: Package
+metadata:
+  creationTimestamp: null
+  name: external-dataset-processor
+spec:
+  buildcmd: ./build.sh
+  deployment:
+    checksum: {}
+  environment:
+    name: python-fastapi
+    namespace: ""
+  source:
+    checksum: {}
+    type: url
+    url: archive://functions-external-dataset-processor-LPFx
+status:
+  buildstatus: pending
+  lastUpdateTimestamp: "2025-05-16T01:39:51Z"

@@ -1,0 +1,14 @@
+{
+  "name": "mastodon-sentiment-analysis",
+  "version": "1.0.0",
+  "description": "Sentiment analysis for Mastodon data in Elasticsearch",
+  "main": "analyze-mastodon-sentiment.js",
+  "scripts": {
+    "start": "node analyze-mastodon-sentiment.js"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "^7.17.0",
+    "sentiment": "^5.0.2",
+    "yargs": "^17.7.2"
+  }
+}

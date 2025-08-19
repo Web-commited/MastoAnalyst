@@ -1,0 +1,64 @@
+{
+    "mappings": {
+      "properties": {
+        "account": {
+          "properties": {
+            "display_name": {
+              "type": "text",
+              "fields": {
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                }
+              }
+            },
+            "followers_count": {
+              "type": "long"
+            },
+            "username": {
+              "type": "text",
+              "fields": {
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                }
+              }
+            }
+          }
+        },
+        "content": {
+          "type": "text"
+        },
+        "created_at": {
+          "type": "date"
+        },
+        "favourites_count": {
+          "type": "long"
+        },
+        "host": {
+          "type": "keyword"
+        },
+        "id": {
+          "type": "text"
+        },
+        "language": {
+          "type": "text"
+        },
+        "platform": {
+          "type": "keyword"
+        },
+        "reblogs_count": {
+          "type": "long"
+        },
+        "replies_count": {
+          "type": "long"
+        },
+        "semantic_embedding": {
+          "type": "dense_vector",
+          "dims": 1024,
+          "index": true,
+          "similarity": "cosine"
+        }
+      }
+    }
+  }

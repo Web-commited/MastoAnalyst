@@ -1,0 +1,23 @@
+apiVersion: fission.io/v1
+kind: HTTPTrigger
+metadata:
+  creationTimestamp: null
+  name: happysad-route
+spec:
+  createingress: true
+  functionref:
+    functionweights: null
+    name: happysad
+    type: name
+  host: ""
+  ingressconfig:
+    annotations: null
+    host: '*'
+    path: /happysad
+    tls: ""
+  method: ""
+  methods:
+    - POST
+  prefix: ""
+  relativeurl: /happysad
+

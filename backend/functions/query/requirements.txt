@@ -1,0 +1,18 @@
+# Core Dependencies
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Data Visualization
+matplotlib>=3.5.0
+seaborn>=0.12.0
+plotly>=5.13.0
+
+# HTTP + API
+requests>=2.31.0
+fastapi==0.110.0
+
+# Elasticsearch Client
+elasticsearch==8.8.0
+
+# Redis Client
+redis>=4.5,<5.0  # redis-py library

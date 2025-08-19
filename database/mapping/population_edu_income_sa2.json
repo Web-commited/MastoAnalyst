@@ -1,0 +1,30 @@
+{
+    "mappings": {
+      "properties": {
+        "2024 no": {
+          "type": "integer"
+        },
+        "Median employee income": {
+          "type": "float"
+        },
+        "SA2 code": {
+          "type": "keyword"
+        },
+        "SA2 name": {
+          "type": "text"
+        },
+        "adult_qual_pct": {
+          "type": "float"
+        },
+        "km2": {
+          "type": "float"
+        },
+        "persons/km2": {
+          "type": "float"
+        },
+        "unemployment rate": {
+          "type": "float"
+        }
+      }
+    }
+  }

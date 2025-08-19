@@ -1,0 +1,3 @@
+redis>=4.5,<5.0  # redis-py library
+Mastodon.py>=1.8.0 # Or latest stable
+python-dateutil>=2.8 # For robust date parsing

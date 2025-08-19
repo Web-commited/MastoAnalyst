@@ -1,0 +1,38 @@
+apiVersion: fission.io/v1
+kind: Environment
+metadata:
+  creationTimestamp: null
+  name: python-fastapi
+spec:
+  builder:
+    command: build
+    container:
+      name: builder
+      resources: {}
+    image: ghcr.io/fission/python-fastapi-builder
+    podspec:
+      containers:
+      - name: builder
+        resources: {}
+  imagepullsecret: ""
+  keeparchive: false
+  poolsize: 3
+  resources: {}
+  runtime:
+    container:
+      name: python-fastapi
+      resources: {}
+    image: ghcr.io/fission/python-fastapi-env
+    podspec:
+      containers:
+      - name: python-fastapi
+        resources: {}
+  version: 3
+  terminationGracePeriod: 60
+  specializer:
+    timeout: 120
+  readinessProbe:
+    initialDelaySeconds: 10
+    periodSeconds: 3
+    timeoutSeconds: 2
+    failureThreshold: 5

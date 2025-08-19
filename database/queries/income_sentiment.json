@@ -1,0 +1,9 @@
+{
+    "query": {
+        "exists": {
+            "field": "Median employee income"
+        }
+    },
+    "size": 1000,
+    "_source": ["SA2 name", "Median employee income"]
+}

@@ -1,0 +1,29 @@
+apiVersion: fission.io/v1
+kind: Function
+metadata:
+  creationTimestamp: null
+  name: post-processor
+spec:
+  InvokeStrategy:
+    ExecutionStrategy:
+      ExecutorType: newdeploy
+      MaxScale: 12
+      MinScale: 6
+    StrategyType: execution
+  environment:
+    name: python-fastapi
+    namespace: ""
+  functionTimeout: 600
+  idletimeout: 120
+  package:
+    functionName: main.process_post
+    packageref:
+      name: processor
+      namespace: ""
+  resources:
+    requests:
+      cpu: "0.05"
+      memory: "128Mi"
+    limits:
+      cpu: "0.15"
+      memory: "256Mi"

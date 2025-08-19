@@ -1,0 +1,24 @@
+apiVersion: fission.io/v1
+kind: MessageQueueTrigger
+metadata:
+  creationTimestamp: null
+  name: processor-redis-trigger
+spec:
+  contentType: application/json
+  cooldownPeriod: 120
+  errorTopic: mqtrigger_processor_error
+  functionref:
+    functionweights: null
+    name: post-processor
+    type: name
+  maxReplicaCount: 6
+  maxRetries: 3
+  messageQueueType: redis
+  metadata:
+    address: redis.redis.svc.cluster.local:6379
+    listName: fetched_posts
+  minReplicaCount: 3
+  mqtkind: keda
+  pollingInterval: 10
+  respTopic: mqtrigger_processor_response
+  topic: fetched_posts

@@ -1,0 +1,30 @@
+{
+    "mappings": {
+      "properties": {
+        "2024 no": {
+          "type": "integer"
+        },
+        "Incidents Recorded": {
+          "type": "integer"
+        },
+        "LGA code": {
+          "type": "keyword"
+        },
+        "LGA name (a)": {
+          "type": "text"
+        },
+        "Local Government Area": {
+          "type": "text"
+        },
+        "Rate per 100,000 population": {
+          "type": "float"
+        },
+        "km2": {
+          "type": "float"
+        },
+        "persons/km2": {
+          "type": "float"
+        }
+      }
+    }
+  }

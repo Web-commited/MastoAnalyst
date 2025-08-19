@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mastodon-processor
+  namespace: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mastodon-processor
+  template:
+    metadata:
+      labels:
+        app: mastodon-processor
+    spec:
+      containers:
+      - name: mastodon-processor
+        image: sethguo/mastodon-process:latest
+        env:
+        - name: REDIS_HOST
+          value: "redis-headless.redis.svc.cluster.local"
+        - name: REDIS_PORT
+          value: "6379"
+        - name: BATCH_SIZE
+          value: "10"
+        - name: WAIT_TIME
+          value: "30"
+        - name: ES_HOST
+          value: "elasticsearch-master.elastic.svc.cluster.local"
+        - name: ES_PORT
+          value: "9200"
+        - name: ES_INDEX
+          value: "mastodon_posts"
